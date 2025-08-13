@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Temur — Portfolio</title>
+  <meta name="description" content="Temur — Frontend developer. Minimal portfolio." />
+  <style>
+    /* ====== Oddiy va chiroyli portfolio (bitta fayl) ====== */
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --glass: rgba(37, 99, 235, 0.06);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, Arial;
+      background: linear-gradient(180deg, #f8fafc, #ffffff);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 14px;
+      font-weight: 600
+    }
+
+    nav a:hover {
+      color: var(--text)
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px
+    }
+
+    .hero-left {
+      flex: 1
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      margin: 0 0 10px
+    }
+
+    .name-accent {
+      background: linear-gradient(90deg, var(--accent), #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    p.lead {
+      color: var(--muted);
+      margin: 0 0 18px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #7c3aed);
+      color: white
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--glass)
+    }
+
+    /* Card area */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid #eef2ff;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04)
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem
+    }
+
+    /* Sections */
+    section {
+      margin-top: 36px
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin: 0 0 12px
+    }
+
+    ul.skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      list-style: none;
+      margin: 0
+    }
+
+    ul.skills li {
+      background: var(--glass);
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .proj {
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #f1f5f9
+    }
+
+    .proj small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px
+    }
+
+    /* Contact form minimal */
+    form {
+      display: grid;
+      gap: 8px;
+      max-width: 520px
+    }
+
+    input,
+    textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e6eef8;  
+      font-size: 0.95rem
+    }
+
+    button[type=submit] {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    /* Footer */
+    footer {
+      margin: 40px 0 80px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center
+    }
+
+    /* Responsive */
+    @media(max-width:720px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      nav {
+        display: none
+      }
+
+      .projects {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* small flourish: subtle reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .6s ease
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    /* progress small */
+    #topbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #7c3aed);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 50
+    }
+  </style>
+</head>
+
+<body>
+  <div id="topbar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">Temur</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="./regitraysiya.html">ro'yxatdan o'tish</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <p class="muted">Frontend developer • Minimal, tez va chiroyli UI</p>
+        <h1>Salom! Men <span class="name-accent">Temur</span>. Web saytlar yarataman.</h1>
+        <p class="lead">Imtihon uchun yakuniy loyiha — toza kod, responsiv layout va oddiy interaktiv elementlar. Sizga
+          moslab o'zgartirish oson.</p>
+        <div>
+          <a class="btn btn-primary" href="#projects">Loyihalar</a>
+          <a class="btn btn-ghost" href="#contact">Bog'lanish</a>
+        </div>
+
+        <div class="cards" style="margin-top:16px">
+          <div class="card">
+            <h3>Tez yuklanadi</h3>
+            <p class="muted">Vanilla HTML + CSS, kam rasmlar</p>
+          </div>
+          <div class="card">
+            <h3>Responsiv</h3>
+            <p class="muted">Telefon va desktop uchun mos</p>
+          </div>
+          <div class="card">
+            <h3>Oddiy sozlash</h3>
+            <p class="muted">Ism, email va loyihalar matnini o'zgartiring</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="min-width:220px">
+        <!-- oddiy profil karta -->
+        <div class="card" style="text-align:center">
+<img src="./38797117fc544fdd3773257cf41d43ac.jpg" alt="Circle Image" style="border-radius: 50%; width: 200px; height: 200px; object-fit: cover;">
+            
+            
+
+          <h3 style="margin:0">Temur X.</h3>
+          <p class="muted" style="margin:6px 0">Frontend developer</p>
+          <p style="margin:8px 0"><a href="mailto:temur@example.com"
+              style="color:var(--accent);text-decoration:none">temur@example.com</a></p>
+          <p class="muted" style="font-size:0.85rem;margin-top:10px">GitHub: <strong>@username</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <h2>Men haqimda</h2>
+      <p class="muted">Men oddiy, toza va tez ishlaydigan frontend sahifalar yarataman. Kodlar semantik va oson
+        o'qilishi uchun yoziladi. Imtihon uchun yakuniy loyiha tayyor.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h2>Ko'nikmalar</h2>
+      <ul class="skills" aria-hidden="false">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Responsive</li>
+        <li>Git</li>
+      </ul>
+    </section>
+
+    <!DOCTYPE html>
+    <html lang="uz">
+
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Kartochkalar</title>
+      <!-- Bootstrap CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+
+    <body>
+      <div class="container mt-4">
+        <div class="row g-4">
+          <!-- 1-kartochka -->
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="./38797117fc544fdd3773257cf41d43ac.jpg" class="card-img-top" alt="Rasm 1">
+              <div class="card-body">
+                <h5 class="card-title">Kartochka sarlavhasi</h5>
+                <p class="card-text">**Zamonaviy Portfolio Sayt**
+                  Professional portfolio uchun minimalist dizayn. Asosiy xususiyatlar:
+                  - Moslashuvchan layout
+                  - Portfolio loyihalar galereyasi
+                  - Bog'lanish formasi
+                  - SEO optimallashtirilgan
+                  - 100% tezkor ishlaydi
+
+                  Dizayn: Figma
+                  Texnologiyalar: HTML5, CSS3, JavaScript</p>
+                <a href="#" class="btn btn-primary">Batafsil</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-kartochka -->
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="./38797117fc544fdd3773257cf41d43ac.jpg" class="card-img-top" alt="Rasm 2">
+              <div class="card-body">
+                <h5 class="card-title">Ikkinchi kartochka</h5>
+                <p class="card-text">**Zamonaviy Portfolio Sayt**
+                  Professional portfolio uchun minimalist dizayn. Asosiy xususiyatlar:
+                  - Moslashuvchan layout
+                  - Portfolio loyihalar galereyasi
+                  - Bog'lanish formasi
+                  - SEO optimallashtirilgan
+                  - 100% tezkor ishlaydi
+
+                  Dizayn: Figma
+                  Texnologiyalar: HTML5, CSS3, JavaScript.</p>
+                <a href="#" class="btn btn-primary">Buyurtma berish</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-kartochka -->
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="./38797117fc544fdd3773257cf41d43ac.jpg" class="card-img-top" alt="Rasm 3">
+              <div class="card-body">
+                <h5 class="card-title">Xizmatlar</h5>
+                <p class="card-text">**Zamonaviy Portfolio Sayt**
+                  Professional portfolio uchun minimalist dizayn. Asosiy xususiyatlar:
+                  - Moslashuvchan layout
+                  - Portfolio loyihalar galereyasi
+                  - Bog'lanish formasi
+                  - SEO optimallashtirilgan
+                  - 100% tezkor ishlaydi
+
+                  Dizayn: Figma
+                  Texnologiyalar: HTML5, CSS3, JavaScript</p>
+                <a href="#" class="btn btn-primary">Bog'lanish</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap JS -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+    </html>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h2>Loyihalar</h2>
+      <div class="projects">
+        <div class="proj">
+          <small>Landing</small>
+          <strong>Portfolio Landing</strong>
+          <p class="muted" style="margin:6px 0">Toza dizayn, CTA va responsiv grid.</p>
+        </div>
+        <div class="proj">
+          <small>Site</small>
+          <strong>Agency page</strong>
+          <p class="muted" style="margin:6px 0">Grid va komponentlar bilan yaratilgan sahifa.</p>
+        </div>
+        <div class="proj">
+          <small>Product</small>
+          <strong>Product showcase</strong>
+          <p class="muted" style="margin:6px 0">Interaktiv galereya va smooth scroll.</p>
+        </div>
+        <div class="proj">
+          <small>Other</small>
+          <strong>Small app</strong>
+          <p class="muted" style="margin:6px 0">JS bilan minimal funksiya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <h2>Aloqa</h2>
+      <p class="muted">Imtihon yakuniy loyiha bo'lsa, email orqali bog'laning.</p>
+
+
+
+      <form id="contactForm" onsubmit="return submitDemo(event)" style="margin-top:12px">
+        <input type="text" id="name" placeholder="Ism" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <textarea id="msg" rows="5" placeholder="Xabar" required></textarea>
+        <button type="submit">Yuborish</button>
+        <p id="status" class="muted" style="margin-top:8px"></p>
+      </form>
+    </section>
+
+    <footer>
+      <p class="muted">© <span id="yr"></span> Temur. Imtihon uchun tayyorlangan yakuniy loyiha.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Oddiy JS: progress topbar, reveal, form demo, year
+    (function () {
+      // year
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      // reveal elements
+      function revealAll() {
+        document.querySelectorAll('.reveal').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < (window.innerHeight - 80)) {
+            el.classList.add('visible');
+          }
+        });
+      }
+      revealAll();
+      window.addEventListener('scroll', () => {
+        // topbar progress
+        const sc = document.documentElement.scrollTop || document.body.scrollTop;
+        const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const p = sh > 0 ? (sc / sh) : 0;
+        document.getElementById('topbar').style.transform = 'scaleX(' + p + ')';
+        revealAll();
+      });
+
+      // contact demo
+      window.submitDemo = function (e) {
+        e.preventDefault();
+        const s = document.getElementById('status');
+        s.textContent = 'Yuborilmoqda... (demo)';
+        setTimeout(() => { s.textContent = 'Xabaringiz qabul qilindi — ushbu demo frontend tomonidan ishlaydi.'; document.getElementById('contactForm').reset(); }, 700);
+        return false;
+      };
+
+      // smooth nav on small screens: click anchors
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function (e) {
+          // keep default for top link
+          const target = this.getAttribute('href');
+          if (target.length > 1) {
+            e.preventDefault();
+            document.querySelector(target).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
